@@ -607,37 +607,6 @@ function executeCommand(command) {
     setTimeout(scrollToBottom, 0);
 }
 
-// Phone window functionality
-const phoneWindow = document.getElementById('phone');
-const phoneHeader = phoneWindow.querySelector('.window-header');
-
-phoneHeader.addEventListener('mousedown', (e) => {
-    if (e.target === phoneHeader || e.target.parentElement === phoneHeader) {
-        windowManager.focusWindow('phone');
-    }
-});
-
-const phoneCloseBtn = phoneWindow.querySelector('.close');
-phoneCloseBtn.addEventListener('click', () => {
-    windowManager.closeWindow('phone');
-});
-
-const phoneMinimizeBtn = phoneWindow.querySelector('.minimize');
-phoneMinimizeBtn.addEventListener('click', () => {
-    windowManager.minimizeWindow('phone');
-});
-
-const phoneMaximizeBtn = phoneWindow.querySelector('.maximize');
-phoneMaximizeBtn.addEventListener('click', () => {
-    windowManager.maximizeWindow('phone');
-});
-
-// Open phone window from start menu
-const phoneMenuItem = document.querySelector('.menu-item[data-window="phone"]');
-phoneMenuItem.addEventListener('click', () => {
-    windowManager.openWindow('phone');
-});
-
 // Open About Me window from start menu
 const aboutMeMenuItem = document.createElement('div');
 aboutMeMenuItem.className = 'menu-item';
